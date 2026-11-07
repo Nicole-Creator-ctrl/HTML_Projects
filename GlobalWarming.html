@@ -53,7 +53,7 @@ body {
             text-shadow: 0 2px 5px rgba(0, 75, 120, 0.35);
 
             background: linear-gradient(
-                135 deg,
+                135deg,
                rgba(255,255,255,0.65),
                rgba(255,255,255 0.08)
             );
@@ -61,42 +61,174 @@ body {
             border: 1px solid rgba(255 ,255 ,255, 0.65);
             border-radius: 22px;
             box-shadow: 0 8px 24px rgba(0, 65, 110, 0.15), inset 0 1px 0 rgba(255,255,255,0.8);
-            backdrop-filter: blur;
+            backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
         }
         p {
-            position: relative;
-            max-width: 900px;
-            width: 100%;
-            margin: 0 auto 25px;
-            padding: 25px 28px;
-            color: #16465b;
-            font-size: 1.05rem;
+           p {
+    position: relative;
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto 25px;
+    padding: 25px 28px;
 
-        
+    color: #16465b;
+    font-size: 1.05rem;
+    line-height: 1.7;
+
+    background: rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 18px;
+
+    box-shadow: 0 8px 24px rgba(0, 65, 110, 0.08);
+    transition: 0.25s ease;
+}
         }
+        p:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 32px rgba(0,65,110,0.15), inset 0 2px 3px rgba(255,255,255,0.95);
+        }
+
+            @media (max-width: 600px) {
+        }
+        body {
+            padding: 25px 15px 45px;
+        }
+        h1 {
+            margin-top: 22px;
+            padding: 16px;
+            border-radius: 28px;
+        }
+        p {
+            padding: 20px;
+            font-size: 1rem;
+            border-radius: 18px;
+        }
+       
+.topnav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 900px;
+    margin: 0 auto;
+    
+    background: rgba(255, 255, 255, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 22px;
+    
+    box-shadow: 0 8px 24px rgba(0, 65, 110, 0.10);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.topnav a {
+    color: #16465b;
+    text-align: center;
+    padding: 14px 22px;
+    text-decoration: none;
+    border-radius: 16px;
+    margin: 4px;
+    transition: 0.25s ease;
+}
+
+.topnav a:hover {
+    background: rgba(255, 255, 255, 0.55);
+    color: #087ebc;
+}
+
+.topnav a.active {
+    background: rgba(255, 255, 255, 0.45);
+    color: #123b50;
+    font-weight: bold;
+}
+
+
   
     </style>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Warming</title>
 </head>
 
 <body>
-    <h1>What is Global Warming?</h1>
-<p>Global warming refers to the increase in the planet's overall average temperature in recent decades. Natural
-    processes have always affected Earth's temperature and climate, but more recently, the planet's temperature and
-    climate have changed at a higher pace than nature alone can explain. These rapid changes are due to human activities
-    and the widespread use of fossil fuels for energy.</p>
-<h1>What Causes Global Warming?</h1>
-<p>Global warming is primarily caused by carbon dioxide and other greenhouse gases that trap heat in the Earth's
-    atmosphere.This trapped enegry comes from incoming solar radiation absorbed by the Earth's surface and re-radiated
-    back into the atmosphere as infrared energy.</p>
-<h1>How can We Address Global Warming?</h1>
-<p>It can be reduced by a setting a high price of carbon, increasing the biofuels production from oragnic waste, use of
-    renewable energy like solar and wind power, safeguarding forests and improving energy efficiency and vehicle fuel
-    economy.</p>
-<h1>What are the Effects of Global Warming?</h1>
-<p>Global warming has various effects, including rising sea levels, more frequent and severe weather events, shifts in
-    precipitation patterns, and impacts on ecosystems and biodiversity.</p>
 
+    <header>
+        <nav class="topnav" aria-label="Main navigation">
+            <a class="active" href="#definition">Definition</a>
+            <a href="#causes">Causes</a>
+            <a href="#solutions">Solutions</a>
+            <a href="#effects">Effects</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="definition">
+            <h1>What is Global Warming?</h1>
+
+            <p>
+                Global warming refers to the increase in the planet's
+                overall average temperature over time. Natural processes
+                have always affected Earth's temperature and climate,
+                but more recently, the planet's temperature has increased
+                at a faster rate than natural processes alone can explain.
+                These rapid changes are primarily caused by human
+                activities and the widespread use of fossil fuels for energy.
+            </p>
+        </section>
+
+        <section id="causes">
+            <h1>What Causes Global Warming?</h1>
+
+            <p>
+                Global warming is primarily caused by carbon dioxide
+                and other greenhouse gases that trap heat in Earth's
+                atmosphere. These gases absorb and re-emit infrared
+                radiation, preventing some heat from escaping into space.
+                Human activities, especially burning fossil fuels,
+                deforestation, and industrial processes, increase the
+                concentration of these gases in the atmosphere.
+            </p>
+        </section>
+
+        <section id="solutions">
+            <h1>How Can We Address Global Warming?</h1>
+
+            <p>
+                Global warming can be reduced by decreasing greenhouse
+                gas emissions. Some important solutions include
+                expanding renewable energy sources such as solar and
+                wind power, protecting forests, improving energy
+                efficiency, developing sustainable transportation,
+                and reducing dependence on fossil fuels.
+            </p>
+        </section>
+
+        <section id="effects">
+            <h1>What Are the Effects of Global Warming?</h1>
+
+            <p>
+                Global warming has various effects on our planet,
+                including rising sea levels, more frequent and intense
+                heatwaves, changes in precipitation patterns, melting
+                glaciers, and disruptions to ecosystems and biodiversity.
+                These changes can also affect agriculture, wildlife,
+                and human communities around the world.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            Understanding global warming is an important step
+            toward protecting our planet.
+        </p>
+    </footer>
 
 </body>
 

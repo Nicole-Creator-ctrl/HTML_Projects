@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Gallery</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 40px 20px;
+            font-family: 'Trebuchet MS', Arial, sans-serif;
+            color: #563b2c;
+
+            background:
+                radial-gradient(circle at 15% 10%,
+                    rgba(255, 255, 255, 0.8), transparent 30%),
+                linear-gradient(135deg,
+                    #ffe2bd, #f8b982, #e99b75);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: #79452e;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #805a43;
+        }
+
+        .slideshow-container {
+            position: relative;
+            max-width: 850px;
+            height: 450px;
+            margin: 35px auto;
+            overflow: hidden;
+
+            background: rgba(255, 255, 255, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            border-radius: 25px;
+
+            box-shadow: 0 12px 35px rgba(100, 55, 25, 0.18);
+            backdrop-filter: blur(12px);
+        }
+
+        .mySlides {
+            display: none;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 20px;
+            animation: fade 0.8s;
+        }
+
+        .mySlides.active {
+            display: block;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0.3;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        button {
+            width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.75);
+            color: #79452e;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        button:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        #counter {
+            font-weight: bold;
+            color: #79452e;
+            font-size: 1.1rem;
+        }
+
+        .caption {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #79452e;
+            margin-top: 20px;
+        }
+
+        .dots {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            margin: 5px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .dot.active {
+            background: #79452e;
+            transform: scale(1.25);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            color: #79452e;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            .slideshow-container {
+                height: 300px;
+            }
+
+            .mySlides {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Food Gallery</h1>
+        <p>A little collection of delicious food!</p>
+    </header>
+
+    <main>
+
+        <div class="slideshow-container">
+
+            <img class="mySlides active" src="image1.jpg" alt="Food image 1">
+
+            <img class="mySlides" src="image2.jpg" alt="Food image 2">
+
+            <img class="mySlides" src="image3.jpg" alt="Food image 3">
+
+        </div>
+
+        <div class="caption" id="caption">
+            Delicious Food
+        </div>
+
+        <div class="controls">
+
+            <button onclick="changeSlide(-1)" aria-label="Previous slide">
+                &#10094;
+            </button>
+
+            <span id="counter">1 / 3</span>
+
+            <button onclick="changeSlide(1)" aria-label="Next slide">
+                &#10095;
+            </button>
+
+        </div>
+
+        <div class="dots">
+            <span class="dot active" onclick="showSlide(0)"></span>
+            <span class="dot" onclick="showSlide(1)"></span>
+            <span class="dot" onclick="showSlide(2)"></span>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Good food brings people together!</p>
+    </footer>
+
+    <script>
+        const slides = document.querySelectorAll(".mySlides");
+        const dots = document.querySelectorAll(".dot");
+
+        const captions = [
+            "Delicious Food",
+            "A Taste Worth Sharing",
+            "Food Makes Everything Better"
+        ];
+
+        let currentSlide = 0;
+        let timer;
+
+        function showSlide(index) {
+
+            currentSlide = (index + slides.length) % slides.length;
+
+            slides.forEach(slide => {
+                slide.classList.remove("active");
+            });
+
+            dots.forEach(dot => {
+                dot.classList.remove("active");
+            });
+
+            slides[currentSlide].classList.add("active");
+            dots[currentSlide].classList.add("active");
+
+            document.getElementById("counter").textContent =
+                (currentSlide + 1) + " / " + slides.length;
+
+            document.getElementById("caption").textContent =
+                captions[currentSlide];
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timer);
+            timer = setInterval(() => {
+                showSlide(currentSlide + 1);
+            }, 4000);
+        }
+
+        showSlide(0);
+        startTimer();
+
+    </script>
+
+</body>
+
+</html>

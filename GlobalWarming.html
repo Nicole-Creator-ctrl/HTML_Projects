@@ -11,147 +11,258 @@
             box-sizing: border-box;
         }
 
-        
-body {
-    margin: 0;
-    min-height: 100vh;
-    padding: 45px 20px 70px;
-    font-family: 'Trebuchet MS', Arial, sans-serif;
-    color: #123b50;
+        html {
+            scroll-behavior: smooth;
+        }
 
-    background:
-        radial-gradient(
-            ellipse at 15% 10%,
-            rgba(255, 255, 255, 0.85),
-            transparent 30%
-        ),
-        radial-gradient(
-            ellipse at 90% 35%,
-            rgba(91, 255, 210, 0.35),
-            transparent 35%
-        ),
-        linear-gradient(
-            180deg,
-            #63d9ff 0%,
-            #16b8ed 42%,
-            #087ebc 100%
-        );
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 45px 20px 70px;
+            font-family: 'Trebuchet MS', Arial, sans-serif;
+            color: #123b50;
 
-    background-attachment: fixed;
-}
+            background:
+                radial-gradient(ellipse at 15% 10%,
+                    rgba(255, 255, 255, 0.85), transparent 30%),
+                radial-gradient(ellipse at 90% 35%,
+                    rgba(91, 255, 210, 0.35), transparent 35%),
+                linear-gradient(180deg,
+                    #63d9ff 0%, #16b8ed 42%, #087ebc 100%);
 
+            background-attachment: fixed;
+        }
 
-        
+        /* NAVIGATION */
+
+        .topnav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 900px;
+            margin: 0 auto 35px;
+            padding: 6px;
+
+            background: rgba(255, 255, 255, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 22px;
+
+            box-shadow: 0 8px 24px rgba(0, 65, 110, 0.10);
+            backdrop-filter: blur(12px);
+        }
+
+        .topnav a {
+            color: #16465b;
+            text-align: center;
+            padding: 14px 22px;
+            text-decoration: none;
+            border-radius: 16px;
+            margin: 4px;
+            transition: 0.25s ease;
+        }
+
+        .topnav a:hover {
+            background: rgba(255, 255, 255, 0.55);
+            color: #087ebc;
+            transform: translateY(-2px);
+        }
+
+        .topnav a.active {
+            background: rgba(255, 255, 255, 0.45);
+            font-weight: bold;
+        }
+
+        /* MAIN CONTENT */
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+        }
+
         h1 {
             max-width: 900px;
             margin: 35px auto 22px;
             padding: 28px 24px;
 
-            color: #ffffff;
+            color: white;
             font-size: clamp(1.6rem, 4vw, 2.5rem);
             text-align: center;
             text-shadow: 0 2px 5px rgba(0, 75, 120, 0.35);
 
-            background: linear-gradient(
-                135deg,
-               rgba(255,255,255,0.65),
-               rgba(255,255,255 0.08)
-            );
+            background: linear-gradient(135deg,
+                    rgba(255, 255, 255, 0.55),
+                    rgba(255, 255, 255, 0.12));
 
-            border: 1px solid rgba(255 ,255 ,255, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.65);
             border-radius: 22px;
-            box-shadow: 0 8px 24px rgba(0, 65, 110, 0.15), inset 0 1px 0 rgba(255,255,255,0.8);
+
+            box-shadow:
+                0 8px 24px rgba(0, 65, 110, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
             backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
         }
+
         p {
-           p {
-    position: relative;
-    max-width: 900px;
-    width: 100%;
-    margin: 0 auto 25px;
-    padding: 25px 28px;
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto 25px;
+            padding: 25px 28px;
 
-    color: #16465b;
-    font-size: 1.05rem;
-    line-height: 1.7;
+            color: #16465b;
+            font-size: 1.05rem;
+            line-height: 1.7;
 
-    background: rgba(255, 255, 255, 0.35);
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    border-radius: 18px;
-
-    box-shadow: 0 8px 24px rgba(0, 65, 110, 0.08);
-    transition: 0.25s ease;
-}
-        }
-        p:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 32px rgba(0,65,110,0.15), inset 0 2px 3px rgba(255,255,255,0.95);
-        }
-
-            @media (max-width: 600px) {
-        }
-        body {
-            padding: 25px 15px 45px;
-        }
-        h1 {
-            margin-top: 22px;
-            padding: 16px;
-            border-radius: 28px;
-        }
-        p {
-            padding: 20px;
-            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.45);
             border-radius: 18px;
+
+            box-shadow: 0 8px 24px rgba(0, 65, 110, 0.08);
+            transition: 0.25s ease;
         }
-       
-.topnav {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    max-width: 900px;
-    margin: 0 auto;
-    
-    background: rgba(255, 255, 255, 0.28);
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    border-radius: 22px;
-    
-    box-shadow: 0 8px 24px rgba(0, 65, 110, 0.10);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-}
 
-.topnav a {
-    color: #16465b;
-    text-align: center;
-    padding: 14px 22px;
-    text-decoration: none;
-    border-radius: 16px;
-    margin: 4px;
-    transition: 0.25s ease;
-}
+        main p:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 32px rgba(0, 65, 110, 0.15);
+        }
 
-.topnav a:hover {
-    background: rgba(255, 255, 255, 0.55);
-    color: #087ebc;
-}
+        /* SLIDESHOW */
 
-.topnav a.active {
-    background: rgba(255, 255, 255, 0.45);
-    color: #123b50;
-    font-weight: bold;
-}
+        .slideshow-section {
+            max-width: 850px;
+            margin: 65px auto 45px;
+            text-align: center;
+        }
 
+        .slideshow-section h2 {
+            color: white;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            text-shadow: 0 2px 5px rgba(0, 75, 120, 0.3);
+            margin-bottom: 22px;
+        }
 
-  
+        .slideshow {
+            position: relative;
+            width: 100%;
+            height: 390px;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+
+            background: rgba(255, 255, 255, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            border-radius: 28px;
+
+            box-shadow:
+                0 12px 35px rgba(0, 65, 110, 0.16),
+                inset 0 1px 0 rgba(255, 255, 255, 0.7);
+
+            backdrop-filter: blur(12px);
+        }
+
+        .mySlides {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 18px;
+
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.7s ease;
+        }
+
+        .mySlides.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* SLIDESHOW BUTTONS */
+
+        .slide-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            margin-top: 18px;
+        }
+
+        .slide-controls button {
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+
+            color: #16465b;
+            background: rgba(255, 255, 255, 0.55);
+
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .slide-controls button:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        #slideCounter {
+            color: white;
+            font-weight: bold;
+            min-width: 55px;
+            text-shadow: 0 1px 4px rgba(0, 65, 110, 0.4);
+        }
+
+        /* FOOTER */
+
+        footer {
+            max-width: 900px;
+            margin: 55px auto 0;
+        }
+
+        footer p {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 15px 45px;
+            }
+
+            h1 {
+                margin-top: 22px;
+                padding: 20px 16px;
+                border-radius: 20px;
+            }
+
+            p {
+                padding: 20px;
+                font-size: 1rem;
+            }
+
+            .topnav a {
+                padding: 11px 14px;
+            }
+
+            .slideshow {
+                height: 270px;
+                border-radius: 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Global Warming</title>
 </head>
 
 <body>
@@ -221,6 +332,34 @@ body {
             </p>
         </section>
 
+        <section class="slideshow-section" aria-label="Global warming images">
+
+            <h2>Our Changing Planet</h2>
+
+            <div class="slideshow">
+
+                <img class="mySlides active" src="GlobalW2.jpg" alt="Global warming image 1">
+
+                <img class="mySlides" src="GlobalW3.jfif" alt="Global warming image 2">
+
+            </div>
+
+            <div class="slide-controls">
+ 
+                <button id="prevSlide" aria-label="Previous slide">
+                    &#10094;
+                </button>
+
+                <span id="slideCounter" aria-live="polite">1 / 2</span>
+
+                <button id="nextSlide" aria-label="Next slide">
+                    &#10095;
+                </button>
+
+            </div>
+
+        </section>
+
     </main>
 
     <footer>
@@ -229,6 +368,64 @@ body {
             toward protecting our planet.
         </p>
     </footer>
+
+    <script>
+        const slides = document.querySelectorAll(".mySlides");
+        const counter = document.getElementById("slideCounter");
+
+        let currentSlide = 0;
+        let slideshowTimer;
+
+        function showSlide(index) {
+            slides.forEach(slide => {
+                slide.classList.remove("active");
+            });
+
+            currentSlide = (index + slides.length) % slides.length;
+
+            slides[currentSlide].classList.add("active");
+
+            counter.textContent =
+                (currentSlide + 1) + " / " + slides.length;
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        function startSlideshow() {
+            clearInterval(slideshowTimer);
+
+            if (!window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches) {
+                slideshowTimer = setInterval(nextSlide, 4000);
+            }
+        }
+
+        document.getElementById("nextSlide").addEventListener(
+            "click", () => {
+                nextSlide();
+                startSlideshow();
+            }
+        );
+
+        document.getElementById("prevSlide").addEventListener(
+            "click", () => {
+                previousSlide();
+                startSlideshow();
+            }
+        );
+
+        if (slides.length > 0) {
+            showSlide(0);
+            startSlideshow();
+        }
+    </script>
 
 </body>
 

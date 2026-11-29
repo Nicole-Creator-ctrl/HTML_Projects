@@ -90,8 +90,87 @@
                     </div>
                 </div>
             </section>
-
-
+            <section id="projects" class="py-5">
+                <div class="container">
+                    <div class="row rule pt-4">
+                        <div class="col-md-3 mb-3">
+                            <p class="label">Projects</p>
+                        </div>
+                        <div class="col-md-9">
+                            <h2 class="mb-4">Things I have built</h2>
+                            <div id="filters" class="mb-4">
+                                <button class="active" onclick="filterProjects('all', this)">All</button>
+                                <button onclick="filterProjects('scratch', this)">Scratch</button>
+                                <button onclick="filterProjects('app-inventor', this)">MIT App Inventor</button>
+                                <button onclick="filterProjects('web', this)">Web</button>
+                            </div>
+                            <div id="grid" class="row filter-all">
+                                <div class="cold-md-6 mb-5 project scratch">
+                                    <img src="images/pacman.jpg" class="imh-fluid mb-3" alt="Pacman game iin Scratch: Pacman, pills and three ghosts, with the blocks that change the score and lives" loading="lazy">
+                                    <p class="label mb-1">Game &middot; Scratch</p>
+                                    <h5>Pacman</h5>
+                                    <p>Problem: I wanted a game I could play with my friends.
+                                        Fix: a Pacman maze where pills add to my score and three ghosts cost me lives.
+                                        Result: My whole class plays it.
+                                    </p>
+                                    <button class="link-btn" data-tooggle="modal" data-target="#modal" onclick="showDetail(this)" data-desc="Made in Scratch. Arrow keys move Pacman and color sensing bounces off him the blue walls. Each pill adds to Score and dissapears. The ghosts glide around and every catch costs a life">Read more</button>
+                                </div>
+                                <div class="col-md-6 mb-5 project appinventor">
+                                    <img src="images/healthy-choice.jpg" class="img-fluid mb-3" alt="HealthyChoice app in MIT App Inventor: a Log In screen with username and password boxes, and the blocks that check the  password" loading="lazy">
+                                    <p class="label mb-1">App &middot; MIT App Inventor</p>
+                                    <h5>HealthyChoice App</h5>
+                                    <p> Problem: I wanted an app that knows who I am.
+                                        Fix: Sign Up and Log In screens that open my Home screeen. 
+                                        Result: Only the right password lets me in.
+                                    </p>
+                                    <button class="link-btn" data-toggle="modal" data-desc="Made in MIT App Inventor. TinyDB stores each user, and If and Else block checks the password, and a Notifier shows a message when it is wrong">Read More</button>
+                                </div>
+                                <div class="col-md-6 mb-5 project web">
+                                    <img src="images/animal-safari.jpg" class="img-fluid mb-3" alt="My Animal Safari page: a navbar with Forest, Ocean and Desert Links above a green Forest slide with Arrows and dots" loading="lazy">
+                                    <p class="label mb-1">Page &middot; HTML, CSS, Bootstrap</p>
+                                    <h5>MY Animal Safari</h5>
+                                    <p>Problem: My animal facts sat on one long page.
+                                        Fix: A slideshow of three habitats and a menu that follows me down the page.
+                                        Result: Friends find each habitat in one tap.
+                                    </p>
+                                    <button class="link-btn" data-toggle="modal" data-target="#modal" onclick="showDetails(this)" data-desc="Made with Bootstrap carousel (slides, dot indicators and Previous and Next Arrows) and a Scrollspy navbar that links each habitat section by id">Read More</button>
+                                    <div class="col-md-6 mb-5 project web">
+                                        <img src="images/todo-list.jpg" class="img-fluid mb-3" alt="To-Do List app: a text box and Add button above a list of tasks, each with a Delete button" loading="lazy">
+                                        <p class="label mb-1">App &middot; HTML, Javascript</p>
+                                        <h5>To-Do List App</h5>
+                                        <p> Problem: I forgot my HW tasks.
+                                            Fix: A list where I type a task, press add, and press delete.
+                                            Result: I finish my list every evening.
+                                        </p>
+                                        <button class="link-btn" data-toggle="modal" data-target="#modal" onclick="showDetails(this)" data-desc="Made with HTML and JavaScript. A form submit event adds the task, preventDefault stops the task from the list.">Read more</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </main>
+        <footer class="py-4 text-center">&copy; <span id="year">Nicole Emma. Built with HTML, CSS, Bootstrap and JavaScript.</span></footer>
+
+        <div class="modal fade" id="mocal" tabindex="-1" role="dialog" aria-labelledby="modalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalTitle"></h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="modal-body">
+                        <img id="modalImg" class="img-fluid mb-3" alt="">
+                        <p id="modalDesc" class="mb-0"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <script src=" https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"></script>
+        <script src=" https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="Portfolio.js"></script>
+
     </body>
 </html>

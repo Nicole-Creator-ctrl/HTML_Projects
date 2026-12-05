@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daydream Café</title>
+    <style>
+        :root {
+            --bg: #f7f3ed;
+            --surface: #fffdf9;
+            --text: #342b27;
+            --accent: #a85d45;
+            --muted: #84766e;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+            transition: .3s;
+        }
+
+        body[data-theme="dark"] {
+            --bg: #17171c;
+            --surface: #22222b;
+            --text: #f4edf2;
+            --accent: #d99aaf;
+            --muted: #b4aab7;
+        }
+
+        body[data-theme="romantic"] {
+            --bg: #fff0f3;
+            --surface: #fff9fa;
+            --text: #563542;
+            --accent: #bd617f;
+        }
+
+        body[data-theme="rainbow"] {
+            --bg: #fff8ed;
+            --surface: #fff;
+            --text: #40334f;
+            --accent: #8754d6;
+        }
+
+        body[data-theme="aero"] {
+            --bg: #d8f5f2;
+            --surface: #f5ffff;
+            --text: #164c63;
+            --accent: #168bb0;
+        }
+
+        header {
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Georgia, serif;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .hero h1 {
+            font-size: 65px;
+        }
+
+        button,
+        select {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        button {
+            background: var(--accent);
+            color: white;
+        }
+
+        section {
+            padding: 35px 7%;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-card {
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 8px 25px #0001;
+        }
+
+        .food {
+            font-size: 55px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .price {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .popup {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #0008;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .popup-content {
+            background: var(--surface);
+            color: var(--text);
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 350px;
+            text-align: center;
+        }
+
+        .popup.show {
+            display: flex;
+        }
+    </style>
+</head>
+
+<body data-theme="normal">
+
+    <header>
+        <h2>daydream. café ☕</h2>
+
+        <select id="theme">
+            <option value="normal">Normal</option>
+            <option value="dark">Dark</option>
+            <option value="romantic">Romantic</option>
+            <option value="rainbow">Rainbow</option>
+            <option value="aero">Frutiger Aero</option>
+        </select>
+
+        <button onclick="openCart()">Bag 🛍️ <span id="count">0</span></button>
+    </header>
+
+    <div class="hero">
+        <h1>A little pause<br>in your day.</h1>
+        <p>Welcome to Daydream Café!</p>
+        <button onclick="surprise()">Surprise me ✨</button>
+    </div>
+
+    <section>
+        <h2>Our Menu</h2>
+
+        <button onclick="filterMenu('all')">Everything</button>
+        <button onclick="filterMenu('coffee')">Coffee</button>
+        <button onclick="filterMenu('tea')">Tea</button>
+        <button onclick="filterMenu('treats')">Treats</button>
+
+        <div class="menu-grid" id="menu"></div>
+    </section>
+
+    <div class="popup" id="popup">
+        <div class="popup-content">
+            <h2 id="popupTitle">Hello!</h2>
+            <p id="popupText"></p>
+            <button onclick="closePopup()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            { name: "Cloud Nine Latte", category: "coffee", price: 4.8, emoji: "☕" },
+            { name: "Caramel Daydream", category: "coffee", price: 5.2, emoji: "🥤" },
+            { name: "Mocha Moon", category: "coffee", price: 5.4, emoji: "🍫" },
+            { name: "Peach Blossom Tea", category: "tea", price: 4.2, emoji: "🍑" },
+            { name: "Matcha Meadow", category: "tea", price: 4.9, emoji: "🍵" },
+            { name: "Strawberry Shortcake", category: "treats", price: 5.8, emoji: "🍰" },
+            { name: "Cinnamon Hug", category: "treats", price: 3.9, emoji: "🥐" },
+            { name: "Blueberry Muffin", category: "treats", price: 3.5, emoji: "🫐" }
+        ];
+
+        let cart = [];
+
+        function renderMenu(category = "all") {
+            const menu = document.getElementById("menu");
+
+            menu.innerHTML = "";
+
+            products
+                .filter(p => category === "all" || p.category === category)
+                .forEach(product => {
+                    menu.innerHTML += `
+        <div class="menu-card">
+          <div class="food">${product.emoji}</div>
+          <h3>${product.name}</h3>
+          <p class="price">$${product.price.toFixed(2)}</p>
+          <button onclick="addToCart('${product.name}')">
+            Add to bag +
+          </button>
+        </div>
+      `;
+                });
+        }
+
+        function filterMenu(category) {
+            renderMenu(category);
+        }
+
+        function addToCart(name) {
+            cart.push(name);
+            document.getElementById("count").textContent = cart.length;
+            showPopup("Added! ✨", name + " was added to your bag.");
+        }
+
+        function openCart() {
+            showPopup(
+                "Your bag 🛍️",
+                cart.length
+                    ? cart.join(", ")
+                    : "Your bag is empty!"
+            );
+        }
+
+        function surprise() {
+            const random = products[
+                Math.floor(Math.random() * products.length)
+            ];
+
+            showPopup(
+                "Your surprise! ✨",
+                "Try our " + random.name + " for $" + random.price.toFixed(2)
+            );
+        }
+
+        function showPopup(title, text) {
+            document.getElementById("popupTitle").textContent = title;
+            document.getElementById("popupText").textContent = text;
+            document.getElementById("popup").classList.add("show");
+        }
+
+        function closePopup() {
+            document.getElementById("popup").classList.remove("show");
+        }
+
+        document.getElementById("theme").addEventListener("change", function () {
+            document.body.dataset.theme = this.value;
+        });
+
+        renderMenu();
+    </script>
+
+</body>
+
+</html>

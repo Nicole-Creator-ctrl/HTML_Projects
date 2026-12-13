@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café!</title>
+    <style>
+        :root {
+            --ink: #42342f;
+            --muted: #88756d;
+            --paper: #fffaf4;
+            --panel: #fff3e8;
+            --soft: #eed9c8;
+            --accent: #a96848;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: system-ui, sans-serif;
+            transition: .3s;
+        }
+
+        button,
+        input,
+        textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .hero {
+            background: linear-gradient(130deg, var(--panel), var(--soft));
+            border-radius: 18px;
+            padding: 35px 15px;
+            text-align: center;
+        }
+
+        .brand {
+            font: 55px Georgia, serif;
+            margin: 12px;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .panel {
+            background: var(--panel);
+            padding: 16px;
+            border-radius: 14px;
+        }
+
+        .section-title {
+            font: 27px Georgia, serif;
+        }
+
+        .theme-btn {
+            padding: 9px 13px;
+            border: 1px solid var(--soft);
+            border-radius: 22px;
+            background: var(--paper);
+            color: var(--ink);
+            font-size: 13px;
+        }
+
+        .theme-btn.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .themes,
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav button {
+            flex: 1;
+            padding: 12px 5px;
+            border: 0;
+            border-radius: 9px;
+            background: var(--panel);
+            color: var(--ink);
+        }
+
+        .nav button.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 13px;
+        }
+
+        .product {
+            background: var(--panel);
+            border-radius: 14px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .emoji {
+            height: 100px;
+            background: var(--soft);
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-size: 43px;
+        }
+
+        .pill {
+            background: var(--soft);
+            padding: 4px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        .add,
+        .primary {
+            background: var(--accent);
+            color: white;
+            border: 0;
+            border-radius: 9px;
+            padding: 11px 14px;
+            font-weight: 700;
+        }
+
+        .primary {
+            width: 100%;
+        }
+
+        .outline {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 10px;
+            border-radius: 9px;
+        }
+
+        .field {
+            width: 100%;
+            background: var(--paper);
+            border: 1px solid var(--soft);
+            border-radius: 9px;
+            padding: 11px;
+            color: var(--ink);
+            margin-top: 5px;
+        }
+
+        .line {
+            border-bottom: 1px solid var(--soft);
+            padding: 12px 0;
+        }
+
+        .qty {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .qty button {
+            border: 1px solid var(--soft);
+            border-radius: 7px;
+            width: 28px;
+            height: 28px;
+            background: var(--paper);
+            color: var(--ink);
+        }
+
+        .hide {
+            display: none !important;
+        }
+
+        .notice {
+            background: var(--paper);
+            padding: 11px;
+            border-radius: 9px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        footer {
+            text-align: center;
+            border-top: 1px solid var(--soft);
+            padding: 20px;
+        }
+
+        @media(max-width:480px) {
+            body {
+                padding: 12px;
+            }
+
+            .brand {
+                font-size: 45px;
+            }
+
+            .nav button {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <header style="display:flex;justify-content:space-between;align-items:center">
+            <b>☕ CAFÉ!</b>
+            <button class="add" onclick="showPage('cart')">
+                🛍 Cart (<span id="count">0</span>)
+            </button>
+        </header>
+
+        <section class="hero">
+            <div class="eyebrow">Your little happy place</div>
+            <div class="brand">Café!</div>
+            <p class="muted">Coffee, comfort & a little bit of magic.</p>
+            <div style="font-size:40px;margin:18px">☕ ✿ 🥐</div>
+            <p>A cup of happiness, just for you.</p>
+        </section>
+
+        <section class="panel">
+            <b>✦ Choose your atmosphere</b>
+            <div class="themes" id="themes" style="margin-top:12px">
+                <button class="theme-btn active" data-theme="day">☀️ Day</button>
+                <button class="theme-btn" data-theme="afternoon">🌇 Afternoon</button>
+                <button class="theme-btn" data-theme="night">🌙 Night</button>
+                <button class="theme-btn" data-theme="pink">🌸 Pink</button>
+                <button class="theme-btn" data-theme="rainbow">🌈 Rainbow</button>
+                <button class="theme-btn" data-theme="forest">🌿 Forest</button>
+            </div>
+        </section>
+
+        <nav class="nav">
+            <button class="active" data-page="menu">☕ Menu</button>
+            <button data-page="cart">🛍 Cart</button>
+            <button data-page="order">📝 Order</button>
+        </nav>
+
+        <section id="menu">
+            <div class="eyebrow">Freshly made for you</div>
+            <h2 class="section-title">Our Menu</h2>
+            <div class="categories" id="categories">
+                <button class="theme-btn active" data-cat="All">All</button>
+                <button class="theme-btn" data-cat="Coffee">☕ Coffee</button>
+                <button class="theme-btn" data-cat="Tea">🍵 Tea</button>
+                <button class="theme-btn" data-cat="Desserts">🍰 Desserts</button>
+                <button class="theme-btn" data-cat="Food">🥪 Food</button>
+            </div>
+            <div class="products" id="products" style="margin-top:15px"></div>
+            <p class="notice" style="text-align:center">♡ Everything tastes better with a little love. ♡</p>
+        </section>
+
+        <section id="cart" class="hide">
+            <div class="eyebrow">Your selections</div>
+            <h2 class="section-title">Your Cart</h2>
+            <div class="panel" id="cartItems"></div>
+            <div class="panel" style="display:flex;justify-content:space-between;margin-top:12px">
+                <b>Total</b><b id="total">Bs. 0</b>
+            </div>
+            <button class="primary" style="margin-top:12px" onclick="showPage('order')">Continue to order →</button>
+            <button class="outline" style="margin-top:10px;width:100%" onclick="showPage('menu')">← Back to
+                menu</button>
+        </section>
+
+        <section id="order" class="hide">
+            <div class="eyebrow">One last step</div>
+            <h2 class="section-title">Place Your Order</h2>
+            <div class="panel">
+                <b>Order summary</b>
+                <div id="summary" style="margin-top:10px"></div>
+                <div style="display:flex;justify-content:space-between;margin-top:15px">
+                    <b>Total</b><b id="orderTotal">Bs. 0</b>
+                </div>
+            </div>
+
+            <form id="orderForm" class="panel" style="margin-top:12px;display:flex;flex-direction:column;gap:13px">
+                <b>Your details</b>
+                <label>Full name
+                    <input class="field" name="name" placeholder="Your name" required>
+                </label>
+                <label>Phone number
+                    <input class="field" name="phone" type="tel" placeholder="Your phone number" required>
+                </label>
+                <label>Email (optional)
+                    <input class="field" name="email" type="email" placeholder="you@example.com">
+                </label>
+                <b>Order method</b>
+                <label><input type="radio" name="method" value="Pickup" checked> 🛍️ Pickup</label>
+                <label><input type="radio" name="method" value="Delivery"> 🛵 Delivery</label>
+                <label>Special requests
+                    <textarea class="field" name="notes" rows="3" placeholder="Anything we should know?"></textarea>
+                </label>
+                <button class="primary" type="submit">♡ Confirm my order</button>
+                <p class="notice">Demo checkout. No actual payment or order transmission.</p>
+            </form>
+
+            <div id="success" class="panel hide" style="margin-top:12px;text-align:center">
+                <div style="font-size:45px">🎉</div>
+                <h2 class="section-title">Thank you!</h2>
+                <p class="muted">Your order has been recorded in this demo.</p>
+                <div id="receipt" style="text-align:left"></div>
+                <button class="primary" style="margin-top:15px" onclick="newOrder()">Start a new order</button>
+            </div>
+        </section>
+
+        <footer>
+            <div style="font-size:28px">♡ ☕ ♡</div>
+            <b>Café!</b>
+            <p class="muted">Thank you for stopping by.</p>
+            <small class="muted">Made with love. Served with joy.</small>
+        </footer>
+
+    </div>
+
+    <script>
+        const data = [
+            { id: 1, name: 'Classic Cappuccino', cat: 'Coffee', price: 18, emoji: '☕', desc: 'Espresso, steamed milk and silky foam.' },
+            { id: 2, name: 'Vanilla Latte', cat: 'Coffee', price: 22, emoji: '🥛', desc: 'Smooth latte with vanilla sweetness.' },
+            { id: 3, name: 'Iced Caramel', cat: 'Coffee', price: 24, emoji: '🧋', desc: 'Chilled coffee with caramel.' },
+            { id: 4, name: 'Americano', cat: 'Coffee', price: 15, emoji: '🖤', desc: 'Bold and beautifully balanced.' },
+            { id: 5, name: 'Matcha Latte', cat: 'Tea', price: 23, emoji: '🍵', desc: 'Creamy matcha goodness.' },
+            { id: 6, name: 'Berry Tea', cat: 'Tea', price: 16, emoji: '🫖', desc: 'A fragrant fruity infusion.' },
+            { id: 7, name: 'Strawberry Cake', cat: 'Desserts', price: 25, emoji: '🍰', desc: 'Soft cake with strawberry cream.' },
+            { id: 8, name: 'Chocolate Brownie', cat: 'Desserts', price: 18, emoji: '🍫', desc: 'Rich chocolate delight.' },
+            { id: 9, name: 'Butter Croissant', cat: 'Desserts', price: 14, emoji: '🥐', desc: 'Flaky, buttery and fresh.' },
+            { id: 10, name: 'Club Sandwich', cat: 'Food', price: 30, emoji: '🥪', desc: 'A delicious café classic.' },
+            { id: 11, name: 'Avocado Toast', cat: 'Food', price: 27, emoji: '🥑', desc: 'Toasted bread with creamy avocado.' },
+            { id: 12, name: 'Pancake Stack', cat: 'Food', price: 28, emoji: '🥞', desc: 'Fluffy pancakes with sweet toppings.' }
+        ];
+
+        const themes = {
+            day: ['#42342f', '#88756d', '#fffaf4', '#fff3e8', '#eed9c8', '#a96848'],
+            afternoon: ['#493126', '#94705b', '#fff3e5', '#f8dfc4', '#e9c19b', '#bd7447'],
+            night: ['#f3e9e1', '#b9a7bd', '#171827', '#25273d', '#393550', '#b58bdb'],
+            pink: ['#693c55', '#a4778c', '#fff2f8', '#ffe1ee', '#f4c2d8', '#d36d9c'],
+            rainbow: ['#463c59', '#82728c', '#fffaff', '#f3e7ff', '#f5d8ec', '#a05ec2'],
+            forest: ['#284537', '#7c9b83', '#f1f7ee', '#e2eee0', '#c6ddc4', '#477c58']
+        };
+
+        let cart = {};
+        let category = 'All';
+
+        const money = n => 'Bs. ' + n.toFixed(2).replace(/\.00$/, '');
+        const total = () => data.reduce((s, x) => s + x.price * (cart[x.id] || 0), 0);
+        const count = () => Object.values(cart).reduce((a, b) => a + b, 0);
+
+        function renderProducts() {
+            document.getElementById('products').innerHTML =
+                data.filter(x => category === 'All' || x.cat === category).map(x => `
+    <article class="product">
+      <div class="emoji">${x.emoji}</div>
+      <span class="pill">${x.cat}</span>
+      <b>${x.name}</b>
+      <span class="muted" style="font-size:12px">${x.desc}</span>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b>${money(x.price)}</b>
+        <button class="add" data-add="${x.id}">+ Add</button>
+      </div>
+    </article>
+  `).join('');
+        }
+
+        function renderCart() {
+            document.getElementById('count').textContent = count();
+
+            const chosen = data.filter(x => cart[x.id]);
+
+            document.getElementById('cartItems').innerHTML = chosen.length
+                ? chosen.map(x => `
+    <div class="line" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <div>
+        <b>${x.emoji} ${x.name}</b>
+        <div class="muted" style="font-size:12px">${money(x.price)} each</div>
+      </div>
+      <div class="qty">
+        <button data-minus="${x.id}">−</button>
+        <b>${cart[x.id]}</b>
+        <button data-plus="${x.id}">+</button>
+      </div>
+    </div>
+  `).join('')
+                : '<p class="muted">🛍️ Your cart is empty. Go find something delicious!</p>';
+
+            document.getElementById('total').textContent = money(total());
+            document.getElementById('orderTotal').textContent = money(total());
+
+            document.getElementById('summary').innerHTML = chosen.length
+                ? chosen.map(x => `
+    <div style="display:flex;justify-content:space-between;padding:5px 0">
+      <span>${cart[x.id]} × ${x.name}</span>
+      <b>${money(x.price * cart[x.id])}</b>
+    </div>
+  `).join('')
+                : '<p class="muted">Your cart is empty.</p>';
+        }
+
+        function showPage(page) {
+            ['menu', 'cart', 'order'].forEach(p =>
+                document.getElementById(p).classList.toggle('hide', p !== page)
+            );
+            document.querySelectorAll('[data-page]').forEach(b =>
+                b.classList.toggle('active', b.dataset.page === page)
+            );
+            renderCart();
+        }
+
+        document.getElementById('themes').addEventListener('click', e => {
+            const b = e.target.closest('[data-theme]');
+            if (!b) return;
+            const colors = themes[b.dataset.theme];
+            ['--ink', '--muted', '--paper', '--panel', '--soft', '--accent'].forEach((k, i) =>
+                document.documentElement.style.setProperty(k, colors[i])
+            );
+            document.querySelectorAll('[data-theme]').forEach(x =>
+                x.classList.toggle('active', x === b)
+            );
+        });
+
+        document.getElementById('categories').addEventListener('click', e => {
+            const b = e.target.closest('[data-cat]');
+            if (!b) return;
+            category = b.dataset.cat;
+            document.querySelectorAll('[data-cat]').forEach(x =>
+                x.classList.toggle('active', x === b)
+            );
+            renderProducts();
+        });
+
+        document.querySelectorAll('[data-page]').forEach(b =>
+            b.addEventListener('click', () => showPage(b.dataset.page))
+        );
+
+        document.getElementById('products').addEventListener('click', e => {
+            const b = e.target.closest('[data-add]');
+            if (!b) return;
+            const id = Number(b.dataset.add);
+            cart[id] = (cart[id] || 0) + 1;
+            renderCart();
+            b.textContent = '✓ Added';
+        });
+
+        document.getElementById('cartItems').addEventListener('click', e => {
+            const b = e.target.closest('button');
+            if (!b) return;
+            const id = Number(b.dataset.plus || b.dataset.minus);
+            if (b.dataset.plus) cart[id] = (cart[id] || 0) + 1;
+            else {
+                cart[id]--;
+                if (cart[id] <= 0) delete cart[id];
+            }
+            renderCart();
+        });
+
+        document.getElementById('orderForm').addEventListener('submit', e => {
+            e.preventDefault();
+
+            if (!count()) {
+                alert('Please add something to your cart first.');
+                return;
+            }
+
+            const f = new FormData(e.target);
+
+            document.getElementById('receipt').innerHTML = `
+    <b>${f.get('name')}</b>
+    <p class="muted">${f.get('method')} · ${f.get('phone')}</p>
+    ${data.filter(x => cart[x.id]).map(x => `
+      <div style="display:flex;justify-content:space-between;padding:5px 0">
+        <span>${cart[x.id]} × ${x.name}</span>
+        <b>${money(x.price * cart[x.id])}</b>
+      </div>
+    `).join('')}
+    <b>Total: ${money(total())}</b>
+    <p>Notes: ${f.get('notes') || 'None'}</p>
+  `;
+
+            document.getElementById('success').classList.remove('hide');
+            document.getElementById('orderForm').classList.add('hide');
+        });
+
+        function newOrder() {
+            cart = {};
+            document.getElementById('orderForm').reset();
+            document.getElementById('success').classList.add('hide');
+            document.getElementById('orderForm').classList.remove('hide');
+            showPage('menu');
+        }
+
+        renderProducts();
+        renderCart();
+    </script>
+</body>
+
+</html>
